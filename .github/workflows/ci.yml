@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: API smoke test against the mock TVs
+        run: |
+          npm run api > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:4000/health && break; sleep 1; done
+          curl -sf localhost:4000/api/devices | grep -q '192.168.1.50:5555'
+          curl -sf -X POST localhost:4000/api/devices/192.168.1.50%3A5555/disable -H 'content-type: application/json' \
+            -d '{"packages":["com.netflix.ninja"]}' | grep -q '"ok":true'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:4000/api/devices/192.168.1.50%3A5555/disable \
+            -H 'content-type: application/json' -d '{"packages":["com.google.android.gms"]}')
+          test "$code" = 400

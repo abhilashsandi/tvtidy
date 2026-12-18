@@ -1,0 +1,40 @@
+{
+  "name": "tvtidy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Explains the preloaded apps on your Android or Google TV, rates each one safe, caution or keep, and disables or restores the ones you pick over ADB, with a backup and an undo log",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "next dev --port 3000",
+    "api": "tsx server/main.ts",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@tanstack/react-table": "^9.3.1",
+    "fastify": "^5.12.10",
+    "next": "^16.5.2",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
